@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Cachito · Moda y Estilo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#ef9bb6;
+    --rose-deep:#dd6f96;
+    --rose-press:#c9547e;
+    --rose-soft:#fbe0ea;
+    --rose-mist:#fdeef4;
+    --blush:#fef7fa;
+    --paper:#ffffff;
+    --ink:#2c2026;
+    --ink-soft:#7d6a73;
+    --line:#f1dde6;
+    --diamond:#dfe7ec;
+    --ok:#1faa59;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 0% 12%,rgba(239,155,182,.30),transparent 30%),
+      radial-gradient(circle at 100% 42%,rgba(221,111,150,.26),transparent 32%),
+      radial-gradient(circle at 20% 88%,rgba(239,155,182,.22),transparent 30%),
+      var(--blush);
+    background-attachment:fixed;
+    font-size:16px;line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--rose);color:#fff}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;letter-spacing:-.01em}
+  .script{font-family:'Parisienne',cursive;font-weight:400}
+
+  /* grain texture overlay */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(18px) saturate(1.4);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{max-width:1240px;margin:0 auto;padding:.7rem 1.5rem;display:flex;align-items:center;gap:1.2rem}
+  .bar .logo{height:52px;width:auto;display:block}
+  .bar .titles{flex:1;line-height:1}
+  .bar .titles .name{font-family:'Fraunces',serif;font-size:1.15rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+  .bar .titles .sub{font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--rose-deep);margin-top:.25rem}
+  .bar nav{display:flex;gap:1.6rem;align-items:center}
+  .bar nav a{color:var(--ink);text-decoration:none;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.7;transition:opacity .2s,color .2s}
+  .bar nav a:hover{opacity:1;color:var(--rose-deep)}
+  .cart-btn{
+    position:relative;background:var(--ink);color:#fff;border:none;cursor:pointer;
+    font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+    padding:.7rem 1.1rem;border-radius:999px;display:flex;align-items:center;gap:.55rem;
+    transition:transform .18s,background .2s;
+  }
+  .cart-btn:hover{transform:translateY(-2px);background:var(--rose-deep)}
+  .cart-btn svg{width:18px;height:18px}
+  .cart-count{
+    position:absolute;top:-7px;right:-7px;background:var(--rose);color:#fff;border:2px solid #fff;
+    border-radius:50%;min-width:23px;height:23px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:.72rem;font-weight:600;transition:transform .25s}
+  .cart-count.bump{animation:bump .45s ease}
+  @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.5)}100%{transform:scale(1)}}
+  @media(max-width:760px){.bar nav{display:none}.bar .titles .name{font-size:.95rem;letter-spacing:.22em}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:6.5rem 1.5rem 7rem;text-align:center;
+    background:
+      radial-gradient(ellipse 75% 60% at 50% -6%,var(--rose),transparent 58%),
+      radial-gradient(circle at 10% 26%,rgba(239,155,182,.55),transparent 40%),
+      radial-gradient(circle at 90% 70%,rgba(221,111,150,.5),transparent 42%),
+      linear-gradient(180deg,var(--rose-mist),var(--blush) 70%);
+  }
+  .hero .inner{position:relative;z-index:2;max-width:900px;margin:0 auto}
+  .hero .kicker{
+    display:inline-block;letter-spacing:.4em;text-transform:uppercase;font-size:.72rem;font-weight:500;
+    color:var(--rose-deep);padding:.5rem 1.2rem;border:1px solid var(--rose);border-radius:999px;
+    background:rgba(255,255,255,.6);margin-bottom:1.8rem;
+    animation:rise .8s .05s both cubic-bezier(.2,.7,.2,1);
+  }
+  .hero h1{
+    font-size:clamp(2.8rem,8.5vw,6.2rem);line-height:.98;color:var(--ink);font-weight:300;
+    animation:rise .9s .12s both cubic-bezier(.2,.7,.2,1);
+  }
+  .hero h1 em{font-style:italic;color:var(--rose-deep)}
+  .hero .word{display:block;font-family:'Parisienne',cursive;font-size:clamp(3.4rem,11vw,8rem);color:var(--rose-deep);line-height:.8;margin-top:.1em;font-weight:400}
+  .hero p.lead{
+    font-size:1.18rem;max-width:42ch;margin:1.8rem auto 2.4rem;color:var(--ink-soft);font-weight:300;
+    animation:rise 1s .22s both cubic-bezier(.2,.7,.2,1);
+  }
+  .hero .cta{
+    display:inline-flex;gap:.6rem;align-items:center;text-decoration:none;
+    background:var(--ink);color:#fff;padding:1rem 2rem;border-radius:999px;
+    font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+    transition:transform .2s,background .2s;animation:rise 1.1s .3s both cubic-bezier(.2,.7,.2,1);
+  }
+  .hero .cta:hover{transform:translateY(-3px);background:var(--rose-deep)}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  /* floating diamonds */
+  .diamond{position:absolute;z-index:1;pointer-events:none;opacity:.5;animation:float 7s ease-in-out infinite}
+  .diamond svg{display:block}
+  .d1{top:18%;left:8%;width:34px;animation-delay:0s}
+  .d2{top:62%;left:14%;width:22px;animation-delay:1.2s}
+  .d3{top:24%;right:10%;width:28px;animation-delay:.6s}
+  .d4{top:70%;right:13%;width:40px;animation-delay:1.8s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+
+  /* ---------- LÍNEA ROSADA DECORATIVA ---------- */
+  .ribbon{
+    position:relative;z-index:2;text-align:center;color:#fff;
+    padding:.85rem 1rem;overflow:hidden;
+    background:linear-gradient(90deg,var(--rose-press),var(--rose-deep) 22%,#f8c6d8 50%,var(--rose-deep) 78%,var(--rose-press));
+    background-size:220% 100%;
+    animation:shine 7s ease-in-out infinite;
+    box-shadow:0 10px 30px -10px rgba(221,111,150,.7);
+  }
+  .ribbon span{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1rem,2.6vw,1.25rem);letter-spacing:.06em;
+    text-shadow:0 1px 8px rgba(150,40,80,.35)}
+  @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+  /* ---------- SECTION ---------- */
+  .section{max-width:1240px;margin:0 auto;padding:5.5rem 1.5rem;position:relative;z-index:2}
+  .section-head{text-align:center;margin-bottom:3.2rem}
+  .section-head .eyebrow{letter-spacing:.4em;text-transform:uppercase;font-size:.74rem;color:var(--rose-deep);font-weight:500}
+  .section-head h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--ink);margin:.5rem 0;font-weight:300}
+  .section-head h2 em{font-style:italic;color:var(--rose-deep)}
+  .section-head p{color:var(--ink-soft);max-width:48ch;margin:0 auto;font-weight:300}
+
+  /* ---------- PRODUCT GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,300px));gap:1.8rem;justify-content:center}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
+  }
+  .card:hover{transform:translateY(-7px);box-shadow:0 26px 50px -22px rgba(221,111,150,.45)}
+  .card .ph{
+    aspect-ratio:4/5;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 50% 22%,var(--rose-mist),var(--rose-soft));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card .ph .photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .ph .photo{transform:scale(1.05)}
+  .card .ph .tag{
+    position:absolute;top:.9rem;left:.9rem;background:#fff;color:var(--rose-deep);
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+    padding:.32rem .7rem;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .card .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .card .body h3{font-size:1.32rem;color:var(--ink);line-height:1.15}
+  .card .body .price{color:var(--rose-deep);font-size:1.18rem;font-weight:600;font-family:'Fraunces',serif}
+
+  /* color picker */
+  .swatches{display:flex;gap:.5rem;align-items:center;margin-top:.1rem}
+  .swatch{
+    width:26px;height:26px;border-radius:50%;cursor:pointer;position:relative;
+    border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:transform .15s,box-shadow .2s}
+  .swatch:hover{transform:scale(1.12)}
+  .swatch.sel{box-shadow:0 0 0 2px var(--rose-deep);transform:scale(1.1)}
+  .swatch.sel::after{content:"";position:absolute;inset:0;margin:auto;width:7px;height:7px;border-radius:50%;
+    background:#fff;mix-blend-mode:difference}
+  .color-name{font-size:.78rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:-.1rem;min-height:1.1em}
+  .color-name b{color:var(--ink);font-weight:500}
+  .card .add{
+    margin-top:auto;background:var(--ink);color:#fff;border:none;cursor:pointer;
+    font-family:'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;font-weight:500;
+    padding:.85rem;border-radius:999px;transition:background .2s,transform .15s;
+    display:flex;align-items:center;justify-content:center;gap:.5rem}
+  .card .add:hover{background:var(--rose-deep)}
+  .card .add:active{transform:scale(.97)}
+  .card .add svg{width:15px;height:15px}
+
+  /* ---------- INFO STRIP ---------- */
+  .info{background:linear-gradient(180deg,var(--rose-mist),var(--blush));border-block:1px solid var(--line)}
+  .info .section{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;padding-block:3.4rem}
+  .info .box{text-align:center;padding:1.2rem}
+  .info .box .ic{width:46px;height:46px;margin:0 auto .8rem;color:var(--rose-deep)}
+  .info .box h3{font-size:1.2rem;color:var(--ink);margin-bottom:.3rem}
+  .info .box p{font-size:.92rem;color:var(--ink-soft);font-weight:300}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#fff;text-align:center;padding:4rem 1.5rem 2.4rem;position:relative;z-index:2}
+  footer .fname{font-family:'Fraunces',serif;letter-spacing:.3em;text-transform:uppercase;font-size:1.2rem}
+  footer .fscript{font-family:'Parisienne',cursive;color:var(--rose);font-size:2rem;margin-top:-.4rem}
+  footer .wa{display:inline-flex;gap:.55rem;align-items:center;margin-top:1.4rem;background:#25D366;color:#fff;
+    text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;font-weight:500;letter-spacing:.06em;
+    transition:transform .2s}
+  footer .wa:hover{transform:translateY(-2px)}
+  footer .wa svg{width:20px;height:20px}
+  footer small{display:block;margin-top:2.4rem;opacity:.55;letter-spacing:.06em;font-size:.78rem}
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(44,32,38,.45);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .3s;z-index:200}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(430px,92vw);background:var(--paper);z-index:201;
+    transform:translateX(100%);transition:transform .42s cubic-bezier(.4,0,.15,1);
+    display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(120,40,70,.25)}
+  .drawer.open{transform:translateX(0)}
+  .drawer .dh{padding:1.4rem 1.5rem 1.2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+  .drawer .dh h3{font-size:1.5rem;color:var(--ink);font-weight:300}
+  .drawer .dh h3 em{font-style:italic;color:var(--rose-deep)}
+  .drawer .dh .x{background:var(--rose-mist);border:none;width:38px;height:38px;border-radius:50%;color:var(--ink);
+    font-size:1.4rem;cursor:pointer;line-height:1;transition:background .2s,transform .2s;display:grid;place-items:center}
+  .drawer .dh .x:hover{background:var(--rose-soft);transform:rotate(90deg)}
+
+  /* free-shipping progress */
+  .ship{padding:1rem 1.5rem;background:var(--rose-mist);border-bottom:1px solid var(--line);font-size:.82rem;color:var(--ink-soft)}
+  .ship .msg{display:flex;gap:.4rem;align-items:center;margin-bottom:.55rem;font-weight:400}
+  .ship .msg b{color:var(--rose-deep);font-weight:600}
+  .ship .msg.done{color:var(--ok)}
+  .ship .bar-track{height:7px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+  .ship .bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--rose-deep));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+  .ship .bar-fill.done{background:linear-gradient(90deg,#3ddc84,var(--ok))}
+
+  .drawer .items{flex:1;overflow-y:auto;padding:.6rem 1.5rem;scrollbar-width:thin}
+  .drawer .empty{text-align:center;color:var(--ink-soft);margin-top:4rem;font-weight:300}
+  .drawer .empty .big{font-size:3rem;margin-bottom:.6rem}
+  .drawer .empty .script{display:block;color:var(--rose-deep);font-size:1.8rem;margin-top:.3rem}
+  .ci{display:flex;gap:.9rem;padding:1.1rem 0;border-bottom:1px solid var(--line);animation:ciIn .35s ease}
+  @keyframes ciIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  .ci .thumb{width:64px;height:80px;border-radius:10px;flex-shrink:0;overflow:hidden;
+    background:var(--rose-mist)}
+  .ci .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .ci .ci-info{flex:1;min-width:0}
+  .ci .ci-info h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.08rem;line-height:1.2}
+  .ci .ci-info .meta{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--ink-soft);margin:.25rem 0 .5rem}
+  .ci .ci-info .meta .dot{width:13px;height:13px;border-radius:50%;border:1px solid var(--line)}
+  .ci .ci-info .p{color:var(--rose-deep);font-weight:600;font-family:'Fraunces',serif}
+  .ci .ci-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+  .ci .rm{background:none;border:none;color:var(--ink-soft);cursor:pointer;font-size:.74rem;letter-spacing:.04em;
+    transition:color .2s;display:flex;align-items:center;gap:.25rem}
+  .ci .rm:hover{color:var(--rose-press)}
+  .ci .rm svg{width:13px;height:13px}
+  .ci .qty{display:flex;align-items:center;gap:.7rem;background:var(--rose-mist);border-radius:999px;padding:.25rem .45rem}
+  .ci .qty button{width:25px;height:25px;border:none;background:#fff;color:var(--ink);border-radius:50%;cursor:pointer;
+    font-size:1.05rem;line-height:1;display:grid;place-items:center;transition:background .2s,color .2s;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .ci .qty button:hover{background:var(--rose-deep);color:#fff}
+  .ci .qty span{font-weight:500;min-width:14px;text-align:center}
+
+  .drawer .foot{padding:1.3rem 1.5rem 1.5rem;border-top:1px solid var(--line);background:var(--paper)}
+  .drawer .row{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:.92rem;margin-bottom:.5rem}
+  .drawer .total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem;margin:.4rem 0 1.1rem;color:var(--ink)}
+  .drawer .total b{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:500;color:var(--ink)}
+  .checkout{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;background:#25D366;color:#fff;
+    text-decoration:none;padding:1rem;border-radius:999px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+    font-size:.8rem;border:none;cursor:pointer;transition:transform .2s,opacity .2s}
+  .checkout:hover{transform:translateY(-2px)}
+  .checkout svg{width:18px;height:18px}
+  .checkout.disabled{background:#e7dde2;color:#b6a4ad;pointer-events:none}
+  .drawer .secure{text-align:center;font-size:.72rem;color:var(--ink-soft);margin-top:.8rem;letter-spacing:.04em}
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:28px;z-index:300;
+    transform:translateX(-50%) translateY(140%);
+    background:var(--ink);color:#fff;padding:.85rem 1.3rem;border-radius:999px;
+    display:flex;align-items:center;gap:.6rem;font-size:.86rem;letter-spacing:.03em;
+    box-shadow:0 16px 40px rgba(44,32,38,.35);transition:transform .4s cubic-bezier(.2,.8,.2,1);max-width:90vw}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast .tdot{width:9px;height:9px;border-radius:50%;border:2px solid #fff;flex-shrink:0}
+  .toast b{font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="bar">
+    <img class="logo" src="logo.png" alt="Luxury Cachito">
+    <div class="titles">
+      <div class="name">Luxury Cachito</div>
+      <div class="sub">Moda y Estilo</div>
+    </div>
+    <nav>
+      <a href="#tienda">Tienda</a>
+      <a href="#beneficios">Beneficios</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.78L21 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+      Carrito
+      <span class="cart-count" id="count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <span class="diamond d1"></span>
+  <span class="diamond d2"></span>
+  <span class="diamond d3"></span>
+  <span class="diamond d4"></span>
+  <div class="inner">
+    <h1>Eleva cualquier <em>look</em><span class="word">con estilo</span></h1>
+    <p class="lead">Prendas que combinan con todo. Elige tu tono favorito y arma el outfit perfecto en segundos.</p>
+    <a class="cta" href="#tienda">Ver la colección →</a>
+  </div>
+</section>
+
+<!-- ===== LÍNEA ROSADA DECORATIVA ===== -->
+<div class="ribbon"><span>✦&nbsp;&nbsp;&nbsp;Eleva tu estilo con Luxury Cachito&nbsp;&nbsp;&nbsp;✦</span></div>
+
+<!-- ===== TIENDA ===== -->
+<section class="section" id="tienda">
+  <div class="section-head">
+    <div class="eyebrow">La colección</div>
+    <h2>Elige tu <em>tono</em></h2>
+    <p>Toca un color y mira cómo cambia la prenda. Imágenes referenciales — los tonos se preparan según disponibilidad.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ===== BENEFICIOS ===== -->
+<div class="info" id="beneficios">
+  <div class="section">
+    <div class="box">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></div>
+      <h3>Envíos a todo Chile</h3>
+      <p>Despachamos a cualquier ciudad. Envío gratis sobre $39.990.</p>
+    </div>
+    <div class="box">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Compra protegida</h3>
+      <p>Tus datos seguros y cambios sin complicaciones.</p>
+    </div>
+    <div class="box">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></div>
+      <h3>Calce perfecto</h3>
+      <p>Tela elasticada que no se transparenta y combina con todo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="fname">Luxury</div>
+  <div class="fscript">Cachito</div>
+  <a class="wa" href="https://wa.me/56922055047" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.7-6.2A11.9 11.9 0 1 1 12 24a11.9 11.9 0 0 1-5.7-1.45L.06 24zM6.6 20l.36.22a9.9 9.9 0 0 0 5.05 1.4 9.9 9.9 0 1 0-8.4-4.7l.23.37-1 3.6 3.76-.89zM17.4 14.2c-.15-.25-.55-.4-1.15-.7s-1.78-.88-2.06-.98-.48-.15-.68.15-.78.98-.96 1.18-.35.22-.65.07a8.1 8.1 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.07c-.17-.3 0-.46.13-.6s.3-.35.45-.53a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.53c-.07-.15-.68-1.63-.93-2.23s-.49-.5-.68-.51h-.58a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5 5.9 5.9 0 0 0 1.23 3.12 13.5 13.5 0 0 0 5.16 4.56c.72.3 1.28.5 1.72.64a4.1 4.1 0 0 0 1.9.12 3.1 3.1 0 0 0 2.03-1.43 2.5 2.5 0 0 0 .18-1.43z"/></svg>
+    Escríbenos por WhatsApp
+  </a>
+  <small>© 2026 Luxury Cachito · Moda y Estilo — Imágenes referenciales</small>
+</footer>
+
+<!-- ===== CARRITO ===== -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras">
+  <div class="dh">
+    <h3>Tu <em>carrito</em></h3>
+    <button class="x" onclick="closeCart()" aria-label="Cerrar">×</button>
+  </div>
+  <div class="ship" id="ship">
+    <div class="msg" id="shipMsg"></div>
+    <div class="bar-track"><div class="bar-fill" id="shipFill"></div></div>
+  </div>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="row"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <div class="row" id="shipRow"><span>Envío</span><span id="shipCost">—</span></div>
+    <div class="total"><span>Total</span><b id="total">$0</b></div>
+    <button class="checkout disabled" id="checkout" onclick="checkout()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.7-6.2A11.9 11.9 0 1 1 12 24a11.9 11.9 0 0 1-5.7-1.45L.06 24z"/></svg>
+      Finalizar por WhatsApp
+    </button>
+    <div class="secure">🔒 Coordinas pago y entrega directo con nosotras</div>
+  </div>
+</aside>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"><span class="tdot" id="toastDot"></span><span id="toastMsg"></span></div>
+
+<script>
+  /* ---------- SVG silhouettes (tinted by currentColor) ---------- */
+  const SVG = {
+    diamond:`<svg viewBox="0 0 24 24" width="100%"><path d="M5 3h14l3 5-10 13L2 8z" fill="#fff" stroke="#dfe7ec" stroke-width=".8"/><path d="M5 3l3 5h8l3-5M2 8h20M9 8l3 13M15 8l-3 13" fill="none" stroke="#cbd6dd" stroke-width=".7"/></svg>`,
+    skirt:`<svg viewBox="0 0 100 120" fill="currentColor"><path d="M30 12h40l3 12H27zM27 26h46l10 78c.4 3-2 5-5 4l-23-7-23 7c-3 1-5.4-1-5-4z"/><path d="M50 30v74" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none"/></svg>`,
+    top:`<svg viewBox="0 0 100 120" fill="currentColor"><path d="M38 14c0 5 24 5 24 0l16 8 12 16-12 8-6-6v54c0 3-2 4-5 4H35c-3 0-5-1-5-4V48l-6 6-12-8 12-16z"/><path d="M50 22v82" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/></svg>`,
+    boots:`<svg viewBox="0 0 100 120" fill="currentColor"><path d="M40 8h20v66c0 4 2 7 6 10l14 10c3 2 2 8-3 8H38c-4 0-6-2-6-6V8z"/><path d="M40 60h20" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>`,
+    bag:`<svg viewBox="0 0 100 120" fill="currentColor"><path d="M34 36c0-12 32-12 32 0" fill="none" stroke="currentColor" stroke-width="6"/><path d="M22 40h56l6 60c.3 3-2 5-5 5H21c-3 0-5.3-2-5-5z"/><path d="M50 56v30" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>`
+  };
+  document.querySelectorAll('.diamond').forEach(d=>d.innerHTML=SVG.diamond);
+
+  /* ---------- Catálogo (cada prenda con sus tonos) ---------- */
+  const COLORS = {
+    cafe:{name:'Café',hex:'#6e4e38'},
+    gris:{name:'Gris',hex:'#9aa0a6'},
+    negro:{name:'Negro',hex:'#33302f'},
+    beige:{name:'Beige',hex:'#d9c3a6'},
+    rojo:{name:'Rojo',hex:'#9e2a35'},
+    vino:{name:'Vino',hex:'#7a2438'},
+    rosa:{name:'Rosa',hex:'#e89bb6'},
+    blanco:{name:'Blanco',hex:'#f3eee9'},
+  };
+  const products=[
+    {id:1,name:'Falda Cachito',price:18990,tag:'Más vendida',colors:['cafe','gris','beige'],
+     images:{cafe:'cafe.png',gris:'gris.png',beige:'beige.png'}},
+    {id:2,name:'Sweater Acogedor',price:22990,tag:'Nuevo',colors:['rojo','beige','gris'],
+     images:{rojo:'swater rojo.png',beige:'sueter beige.png',gris:'swater gris.png'}},
+  ];
+
+  const fmt=n=>'$'+n.toLocaleString('es-CL');
+  const $=id=>document.getElementById(id);
+  const FREE_FROM=39990, SHIP_COST=3990;
+
+  /* selected color per product */
+  const selected={};
+  products.forEach(p=>selected[p.id]=p.colors[0]);
+
+  /* ---------- Render grid ---------- */
+  const grid=$('grid');
+  products.forEach(p=>{
+    const el=document.createElement('article');
+    el.className='card';
+    const k0=p.colors[0], c0=COLORS[k0];
+    el.innerHTML=`
+      <div class="ph">
+        ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+        <img class="photo" id="img${p.id}" src="${encodeURI(p.images[k0])}" alt="${p.name} ${c0.name}">
+      </div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <div class="price">${fmt(p.price)}</div>
+        <div class="swatches" id="sw${p.id}">
+          ${p.colors.map((k,i)=>`<span class="swatch${i===0?' sel':''}" style="background:${COLORS[k].hex}" title="${COLORS[k].name}" onclick="pickColor(${p.id},'${k}',this)"></span>`).join('')}
+        </div>
+        <div class="color-name" id="cn${p.id}">Tono: <b>${c0.name}</b></div>
+        <button class="add" onclick="addProduct(${p.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Agregar
+        </button>
+      </div>`;
+    grid.appendChild(el);
+  });
+
+  function pickColor(pid,key,node){
+    selected[pid]=key;
+    const p=products.find(x=>x.id===pid);
+    const c=COLORS[key];
+    $('img'+pid).src=encodeURI(p.images[key]);
+    $('img'+pid).alt=p.name+' '+c.name;
+    $('cn'+pid).innerHTML='Tono: <b>'+c.name+'</b>';
+    node.parentNode.querySelectorAll('.swatch').forEach(s=>s.classList.remove('sel'));
+    node.classList.add('sel');
+  }
+
+  /* ---------- Carrito (persistente) ---------- */
+  let cart=[];
+  try{cart=JSON.parse(localStorage.getItem('lc_cart'))||[];}catch(e){cart=[];}
+
+  function save(){localStorage.setItem('lc_cart',JSON.stringify(cart));}
+
+  function addProduct(id){
+    const p=products.find(x=>x.id===id);
+    const colorKey=selected[id];
+    const key='p'+id+'_'+colorKey;
+    const line=cart.find(l=>l.key===key);
+    if(line) line.qty++;
+    else cart.push({key,id,name:p.name,price:p.price,img:p.images[colorKey],colorKey,qty:1});
+    render();save();bumpCount();openCart();
+    toast(p.name,COLORS[colorKey]);
+  }
+  function changeQty(key,d){
+    const line=cart.find(l=>l.key===key);
+    if(!line)return;
+    line.qty+=d;
+    if(line.qty<=0) cart=cart.filter(l=>l.key!==key);
+    render();save();
+  }
+  function removeLine(key){cart=cart.filter(l=>l.key!==key);render();save();}
+
+  function render(){
+    let totalItems=0,subtotal=0;
+    const itemsEl=$('items');
+    if(cart.length===0){
+      itemsEl.innerHTML='<div class="empty"><div class="big">👛</div>Tu carrito está esperando<span class="script">¡date un gustito!</span></div>';
+    }else{
+      itemsEl.innerHTML='';
+      cart.forEach(l=>{
+        totalItems+=l.qty;subtotal+=l.qty*l.price;
+        const c=COLORS[l.colorKey];
+        const row=document.createElement('div');
+        row.className='ci';
+        row.innerHTML=`
+          <div class="thumb"><img src="${encodeURI(l.img)}" alt="${l.name} ${c.name}"></div>
+          <div class="ci-info">
+            <h4>${l.name}</h4>
+            <div class="meta"><span class="dot" style="background:${c.hex}"></span>${c.name}</div>
+            <div class="p">${fmt(l.price)}</div>
+          </div>
+          <div class="ci-right">
+            <button class="rm" onclick="removeLine('${l.key}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>Quitar</button>
+            <div class="qty">
+              <button onclick="changeQty('${l.key}',-1)" aria-label="Menos">−</button>
+              <span>${l.qty}</span>
+              <button onclick="changeQty('${l.key}',1)" aria-label="Más">+</button>
+            </div>
+          </div>`;
+        itemsEl.appendChild(row);
+      });
+    }
+    const free=subtotal>=FREE_FROM||subtotal===0&&false;
+    const isFree=subtotal>=FREE_FROM;
+    const ship=cart.length===0?0:(isFree?0:SHIP_COST);
+    // count
+    const countEl=$('count');countEl.textContent=totalItems;
+    // ship progress
+    const pct=Math.min(100,Math.round(subtotal/FREE_FROM*100));
+    const fill=$('shipFill'),msg=$('shipMsg');
+    fill.style.width=pct+'%';
+    if(isFree){fill.classList.add('done');msg.classList.add('done');msg.innerHTML='✓ ¡Tienes envío gratis! 🎉';}
+    else{fill.classList.remove('done');msg.classList.remove('done');
+      const falta=FREE_FROM-subtotal;
+      msg.innerHTML=subtotal===0?'Envío gratis sobre <b>'+fmt(FREE_FROM)+'</b> 🚚':'Te faltan <b>'+fmt(falta)+'</b> para envío gratis 🚚';}
+    // totals
+    $('subtotal').textContent=fmt(subtotal);
+    $('shipCost').textContent=cart.length===0?'—':(isFree?'Gratis':fmt(ship));
+    $('shipCost').style.color=isFree?'var(--ok)':'';
+    $('total').textContent=fmt(subtotal+ship);
+    $('checkout').classList.toggle('disabled',totalItems===0);
+  }
+
+  function bumpCount(){const c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function toast(name,color){
+    $('toastDot').style.background=color.hex;
+    $('toastMsg').innerHTML='<b>'+name+'</b> ('+color.name+') agregado';
+    const t=$('toast');t.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+  }
+
+  function openCart(){$('drawer').classList.add('open');$('overlay').classList.add('open');}
+  function closeCart(){$('drawer').classList.remove('open');$('overlay').classList.remove('open');}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
+
+  function checkout(){
+    if(cart.length===0)return;
+    let msg='¡Hola Luxury Cachito! 💕 Quiero hacer este pedido:%0A%0A';
+    let subtotal=0;
+    cart.forEach(l=>{
+      subtotal+=l.qty*l.price;
+      msg+='• '+l.qty+' x '+l.name+' — Tono '+COLORS[l.colorKey].name+' — '+fmt(l.price*l.qty)+'%0A';
+    });
+    const isFree=subtotal>=FREE_FROM;
+    const ship=isFree?0:SHIP_COST;
+    msg+='%0ASubtotal: '+fmt(subtotal)+'%0AEnvío: '+(isFree?'Gratis 🎉':fmt(ship))+'%0A*Total: '+fmt(subtotal+ship)+'*';
+    window.open('https://wa.me/56922055047?text='+msg,'_blank');
+  }
+
+  render();
+</script>
+</body>
+</html>
